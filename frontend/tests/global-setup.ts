@@ -93,7 +93,11 @@ export async function startRun() {
     if (!url) throw new Error("Vite did not bind a local URL");
     return { dir, url, stop };
   } catch (error) {
-    await stop();
+    try {
+      await stop();
+    } catch (cleanupError) {
+      console.warn("Playwright cleanup also failed", cleanupError);
+    }
     throw error;
   }
 }
