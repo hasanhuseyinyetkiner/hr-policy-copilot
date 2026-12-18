@@ -103,9 +103,10 @@ pnpm test
 pnpm build
 pnpm exec playwright install chromium  # once
 pnpm test:e2e
+pnpm test:isolation  # Node 24, starts two overlapping runs
 ```
 
-The [CI workflow](.github/workflows/ci.yml) also checks Markdown links, runs backend tests against PostgreSQL, exercises Playwright, and runs a Compose smoke test. The existing [evaluation documentation](docs/EVALUATION.md) describes how to reproduce seed and local MiniLM runs. The screenshot suite's setup removes matching `qdrant-e2e*` and `uploads-e2e*` directories; do not run it concurrently with other test or screenshot runs that use those paths.
+The [CI workflow](.github/workflows/ci.yml) also checks Markdown links, runs backend tests against PostgreSQL, exercises Playwright, and runs a Compose smoke test. The existing [evaluation documentation](docs/EVALUATION.md) describes how to reproduce seed and local MiniLM runs. Playwright starts its own API using the Python environment created by `uv sync` in `backend/.venv` and runs Vite in process. Each run binds fresh loopback ports and keeps SQLite, Qdrant, uploads and the Vite cache in a private temporary directory. Teardown stops those servers and removes only that directory. Screenshot runs still write the same published images under `docs/screenshots`, so use one writer for those files.
 
 ## Security, privacy, and limitations
 
