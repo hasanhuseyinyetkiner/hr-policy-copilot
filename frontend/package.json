@@ -11,6 +11,7 @@
     "test": "vitest run",
     "e2e": "playwright test tests/smoke.spec.ts tests/a11y.spec.ts",
     "test:e2e": "playwright test tests/smoke.spec.ts tests/a11y.spec.ts",
+    "test:isolation": "node --experimental-strip-types --test tests/isolation.check.ts",
     "screenshots": "playwright test tests/screenshots.spec.ts",
     "preview": "vite preview --host 127.0.0.1 --port 5101"
   },
