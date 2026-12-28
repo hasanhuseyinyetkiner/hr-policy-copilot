@@ -6,6 +6,7 @@ import logging
 from pathlib import Path
 
 from qdrant_client import QdrantClient
+from qdrant_client.local.qdrant_local import QdrantLocal
 from qdrant_client.models import Distance, PointIdsList, PointStruct, VectorParams
 
 from app.config import Settings
@@ -51,9 +52,21 @@ def ensure_collection(client: QdrantClient, settings: Settings) -> None:
     )
 
 
+def _close_local_collection(client: QdrantClient, name: str) -> None:
+    """Release the collection's SQLite file before it is deleted.
+
+    Local mode drops the collection without closing it and ignores the failed file removal,
+    so on Windows the old vectors would survive the reset. There is no public API for this.
+    """
+    local = getattr(client, "_client", None)
+    if isinstance(local, QdrantLocal) and name in local.collections:
+        local.collections[name].close()
+
+
 def reset_collection(client: QdrantClient, settings: Settings) -> None:
     name = settings.qdrant_collection
     if _collection_exists(client, name):
+        _close_local_collection(client, name)
         client.delete_collection(name)
     ensure_collection(client, settings)
 
