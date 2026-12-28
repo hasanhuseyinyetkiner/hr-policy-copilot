@@ -100,6 +100,9 @@ jobs:
       - name: Download embedding model
         working-directory: backend
         run: uv run python -m app.download_model
+      - name: Check concurrent Playwright run isolation
+        working-directory: frontend
+        run: pnpm test:isolation
       - name: Playwright critical journey
         working-directory: frontend
         run: pnpm test:e2e
