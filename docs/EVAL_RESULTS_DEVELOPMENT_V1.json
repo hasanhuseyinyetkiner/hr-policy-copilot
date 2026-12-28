@@ -2,7 +2,7 @@
   "k": 4,
   "n_questions": 12,
   "embedding_backend": "hash",
-  "measured_at": "2026-10-29T11:37:28Z",
+  "measured_at": "2026-12-25T15:08:17Z",
   "corpus": "seeded synthetic Northwind People policies (data/demo)",
   "dataset_id": "heldout-v1",
   "question_set": "data/eval/heldout/v1/questions.jsonl",

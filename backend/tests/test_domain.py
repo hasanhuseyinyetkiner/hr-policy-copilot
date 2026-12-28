@@ -8,11 +8,11 @@ from app.demo_files import build_docx, build_text_pdf
 from app.domain.bm25 import bm25_tf, idf, score_terms
 from app.domain.chunking import chunk_pages
 from app.domain.contradictions import conflicting_office_days
-from app.domain.evidence import ScoredChunk, Thresholds, choose_passages
+from app.domain.evidence import ScoredChunk, Thresholds, choose_passages, passes_threshold
 from app.domain.fusion import reciprocal_rank_fusion
 from app.domain.injection import is_instruction_override
-from app.domain.tokenize import tokenize
-from app.eval_metrics import format_markdown
+from app.domain.tokenize import covers_question, tokenize
+from app.eval_metrics import _quotes, format_markdown
 from app.parsing.extract import extract_document
 from app.parsing.hostile import has_unterminated_inline_image, inspect_docx_zip
 
@@ -118,6 +118,36 @@ def test_instruction_override_is_not_selected() -> None:
     assert contradictory is False
 
 
+def test_covers_question_requires_every_topic_word() -> None:
+    policy = "Employees may work from home two days per week. Alcohol is never reimbursed."
+    assert covers_question("Can I work from home?", policy)
+    assert covers_question("Is alcohol reimbursed?", policy)
+    assert covers_question("How many holidays do I get?", "The public holiday list is fixed.")
+    assert not covers_question("Is alcohol allowed at home?", policy)
+    assert not covers_question("Do I get what I need?", policy)
+
+
+def test_gate_accepts_semantic_or_lexical_evidence() -> None:
+    def gate(
+        *,
+        overlap: int = 0,
+        bm25: float = 0.0,
+        dense: float | None = 0.1,
+        hostile: bool = False,
+        covers: bool = False,
+    ) -> bool:
+        chunk = ScoredChunk("c", "text", overlap, bm25, dense, 0.01, hostile, covers)
+        return passes_threshold(chunk, Thresholds())
+
+    assert gate(dense=0.5)  # paraphrase without shared words
+    assert not gate(dense=0.4)
+    assert gate(overlap=3, bm25=2.0, dense=None)
+    assert gate(overlap=2, bm25=2.0, covers=True)
+    assert not gate(overlap=2, bm25=2.0)
+    assert not gate(overlap=3, bm25=0.2, covers=True)
+    assert not gate(overlap=3, bm25=2.0, dense=0.9, hostile=True, covers=True)
+
+
 def test_pdf_and_docx_roundtrip(tmp_path: Path) -> None:
     source = (
         "SYNTHETIC\n\n2. Annual leave\nA full-time employee receives 25 days of annual leave.\n"
@@ -170,3 +200,10 @@ def test_docx_zip_bomb_and_size_cap(tmp_path: Path) -> None:
     except Exception as exc:
         assert getattr(exc, "code", "") == "docx_uncompressed_cap"
     assert io.BytesIO(normal.read_bytes()).read(2) == b"PK"
+
+
+def test_eval_label_match_ignores_line_wraps_only() -> None:
+    citations = [{"document_title": "Remote", "snippet": "Core hours are\n10:00 to 15:00."}]
+    assert _quotes("Core hours are 10:00 to 15:00.", {"Remote"}, citations)
+    assert not _quotes("Core hours are 09:00 to 15:00.", {"Remote"}, citations)
+    assert not _quotes("Core hours are 10:00 to 15:00.", {"Leave"}, citations)

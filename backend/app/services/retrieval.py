@@ -12,7 +12,7 @@ from app.config import Settings
 from app.domain.bm25 import load_corpus_stats, sparse_search
 from app.domain.evidence import ScoredChunk
 from app.domain.fusion import reciprocal_rank_fusion, rrf_list_contributions
-from app.domain.tokenize import tokenize, unique_tokens
+from app.domain.tokenize import covers_question, tokenize, unique_tokens
 from app.models import Chunk, Document, DocumentVersion
 from app.services.embeddings import EmbeddingsUnavailable, embed_texts, model_status
 from app.services.vectors import search_points
@@ -165,6 +165,7 @@ def retrieve(
             dense=dense_scores.get(chunk_id),
             rrf=float(rrf_score),
             instruction_override=bool(chunk.instruction_override),
+            covers_question=covers_question(question, chunk.text),
         )
         hits.append(
             RetrievalHit(

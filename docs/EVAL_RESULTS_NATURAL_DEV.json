@@ -1,0 +1,73 @@
+{
+  "k": 4,
+  "n_questions": 48,
+  "embedding_backend": "hash",
+  "measured_at": "2026-12-25T15:08:20Z",
+  "corpus": "seeded synthetic Northwind People policies (data/demo)",
+  "dataset_id": "natural-dev",
+  "question_set": "data/eval/natural/dev/questions.jsonl",
+  "held_out": false,
+  "leak_policy": "Used to choose the evidence-gate rule and cosine threshold; not an independent assessment.",
+  "method": "Recall@K / MRR / citation precision on seeded synthetic policies; faithfulness = sha256(snippet) match; abstention accuracy on unanswerable/ambiguous/superseded-heldout items; modes via retrieval_preference (hybrid|dense|sparse). Default runner uses the deterministic hash embedder (see scripts/run_eval.py).",
+  "modes": {
+    "hybrid": {
+      "mode": "hybrid",
+      "n_questions": 48,
+      "n_answerable": 28,
+      "recall_at_k": 0.42857142857142855,
+      "mrr": 1.0,
+      "citation_precision": 1.0,
+      "citation_faithfulness": 1.0,
+      "abstention_accuracy": 0.9,
+      "answer_hits": 12,
+      "abstain_correct": 18,
+      "abstain_total": 20
+    },
+    "dense": {
+      "mode": "dense",
+      "n_questions": 48,
+      "n_answerable": 28,
+      "recall_at_k": 0.42857142857142855,
+      "mrr": 1.0,
+      "citation_precision": 1.0,
+      "citation_faithfulness": 1.0,
+      "abstention_accuracy": 0.9,
+      "answer_hits": 12,
+      "abstain_correct": 18,
+      "abstain_total": 20
+    },
+    "sparse": {
+      "mode": "sparse",
+      "n_questions": 48,
+      "n_answerable": 28,
+      "recall_at_k": 0.42857142857142855,
+      "mrr": 1.0,
+      "citation_precision": 1.0,
+      "citation_faithfulness": 1.0,
+      "abstention_accuracy": 1.0,
+      "answer_hits": 12,
+      "abstain_correct": 20,
+      "abstain_total": 20
+    }
+  },
+  "breakdown": {
+    "answer_hits": 12,
+    "n_answerable": 28,
+    "abstain_correct": 18,
+    "abstain_total": 20
+  },
+  "category_breakdown": {
+    "hybrid": {
+      "natural_answerable": {
+        "n": 28,
+        "correct": 12,
+        "accuracy": 0.42857142857142855
+      },
+      "natural_unanswerable": {
+        "n": 20,
+        "correct": 18,
+        "accuracy": 0.9
+      }
+    }
+  }
+}

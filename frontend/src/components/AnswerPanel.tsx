@@ -168,8 +168,8 @@ function TelemetryDrawer({
         ) : null}
         {thresholds ? (
           <p className="mb-4 text-sm text-[var(--muted)]" data-testid="abstention-thresholds">
-            Gate: overlap ≥ {thresholds.min_overlap}, BM25 ≥ {thresholds.min_bm25}, or dense ≥{" "}
-            {thresholds.min_cosine}. Max passages {thresholds.max_passages}.
+            Gate: dense ≥ {thresholds.min_cosine}, or BM25 ≥ {thresholds.min_bm25} with overlap ≥{" "}
+            {thresholds.min_overlap} or every topic word present. Max passages {thresholds.max_passages}.
           </p>
         ) : null}
         <div className="overflow-x-auto">
@@ -195,7 +195,8 @@ function TelemetryDrawer({
                       overlap {row.overlap}
                       {row.clears_overlap ? " ✓" : " ✗"} · bm25
                       {row.clears_bm25 ? " ✓" : " ✗"} · dense
-                      {row.clears_dense ? " ✓" : " ✗"}
+                      {row.clears_dense ? " ✓" : " ✗"} · all topic words
+                      {row.covers_question ? " ✓" : " ✗"}
                     </div>
                   </td>
                   <td className="py-2 pr-3 font-mono text-xs">{row.bm25_score}</td>

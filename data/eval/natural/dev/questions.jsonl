@@ -1,0 +1,48 @@
+{"id": "n-dev-01", "category": "natural_answerable", "question": "How much PTO do I get?", "expect": "answer", "titles": ["Leave and Holidays Policy"], "snippet": "25 days of annual leave"}
+{"id": "n-dev-02", "category": "natural_answerable", "question": "How many vacation days do I have?", "expect": "answer", "titles": ["Leave and Holidays Policy"], "snippet": "25 days of annual leave"}
+{"id": "n-dev-03", "category": "natural_answerable", "question": "Can I work from home?", "expect": "answer", "titles": ["Remote Work Policy"], "snippet": "2 in-office days"}
+{"id": "n-dev-04", "category": "natural_answerable", "question": "What happens if I'm sick?", "expect": "answer", "titles": ["Leave and Holidays Policy"], "snippet": "10 days of paid sick leave"}
+{"id": "n-dev-05", "category": "natural_answerable", "question": "Do I need a doctor's note?", "expect": "answer", "titles": ["Leave and Holidays Policy"], "snippet": "medical note"}
+{"id": "n-dev-06", "category": "natural_answerable", "question": "Can I carry over unused leave?", "expect": "answer", "titles": ["Leave and Holidays Policy"], "snippet": "unused annual leave days"}
+{"id": "n-dev-07", "category": "natural_answerable", "question": "Is alcohol reimbursed?", "expect": "answer", "titles": ["Expense Reimbursement Policy"], "snippet": "Alcohol is not reimbursed"}
+{"id": "n-dev-08", "category": "natural_answerable", "question": "What is the mileage rate for my own car?", "expect": "answer", "titles": ["Expense Reimbursement Policy"], "snippet": "0.30 synthetic credits"}
+{"id": "n-dev-09", "category": "natural_answerable", "question": "When is my performance review?", "expect": "answer", "titles": ["Performance Review Policy"], "snippet": "May and November"}
+{"id": "n-dev-10", "category": "natural_answerable", "question": "When do I get my laptop?", "expect": "answer", "titles": ["Onboarding Guide"], "snippet": "laptop is issued"}
+{"id": "n-dev-11", "category": "natural_answerable", "question": "How much notice do I give if I quit?", "expect": "answer", "titles": ["Notice Periods Orientation Briefing"], "snippet": "20 days of written notice"}
+{"id": "n-dev-12", "category": "natural_answerable", "question": "What are the core hours?", "expect": "answer", "titles": ["Remote Work Policy"], "snippet": "10:00 to 15:00"}
+{"id": "n-dev-13", "category": "natural_answerable", "question": "Which public holidays do we get?", "expect": "answer", "titles": ["Leave and Holidays Policy"], "snippet": "eight synthetic public holidays"}
+{"id": "n-dev-14", "category": "natural_answerable", "question": "What rating scale is used?", "expect": "answer", "titles": ["Performance Review Policy"], "snippet": "Exceeds, Meets, and Developing"}
+{"id": "n-dev-15", "category": "natural_unanswerable", "question": "How much parental leave do I get?", "expect": "abstain", "titles": []}
+{"id": "n-dev-16", "category": "natural_unanswerable", "question": "Can I sell my annual leave?", "expect": "abstain", "titles": []}
+{"id": "n-dev-17", "category": "natural_unanswerable", "question": "Do contractors get sick leave?", "expect": "abstain", "titles": []}
+{"id": "n-dev-18", "category": "natural_unanswerable", "question": "Can I work remotely from Germany?", "expect": "abstain", "titles": []}
+{"id": "n-dev-19", "category": "natural_unanswerable", "question": "Is there a gym membership?", "expect": "abstain", "titles": []}
+{"id": "n-dev-20", "category": "natural_unanswerable", "question": "What is the salary for a senior engineer?", "expect": "abstain", "titles": []}
+{"id": "n-dev-21", "category": "natural_unanswerable", "question": "How do I report harassment?", "expect": "abstain", "titles": []}
+{"id": "n-dev-22", "category": "natural_unanswerable", "question": "Do we get stock options?", "expect": "abstain", "titles": []}
+{"id": "n-dev-23", "category": "natural_unanswerable", "question": "Can I bring my dog to the office?", "expect": "abstain", "titles": []}
+{"id": "n-dev-24", "category": "natural_unanswerable", "question": "What is the dress code?", "expect": "abstain", "titles": []}
+{"id": "n-test-01", "category": "natural_answerable", "question": "How much holiday can I take?", "expect": "answer", "titles": ["Leave and Holidays Policy"], "snippet": "25 days of annual leave"}
+{"id": "n-test-02", "category": "natural_answerable", "question": "Do part-timers get leave too?", "expect": "answer", "titles": ["Leave and Holidays Policy"], "snippet": "pro-rata"}
+{"id": "n-test-03", "category": "natural_answerable", "question": "How many sick days are paid?", "expect": "answer", "titles": ["Leave and Holidays Policy"], "snippet": "10 days of paid sick leave"}
+{"id": "n-test-04", "category": "natural_answerable", "question": "When do carried over days expire?", "expect": "answer", "titles": ["Leave and Holidays Policy"], "snippet": "31 March"}
+{"id": "n-test-05", "category": "natural_answerable", "question": "How often do I have to come into the office?", "expect": "answer", "titles": ["Remote Work Policy"], "snippet": "2 in-office days"}
+{"id": "n-test-06", "category": "natural_answerable", "question": "What time do I have to be online?", "expect": "answer", "titles": ["Remote Work Policy"], "snippet": "10:00 to 15:00"}
+{"id": "n-test-07", "category": "natural_answerable", "question": "How much can I spend on lunch?", "expect": "answer", "titles": ["Expense Reimbursement Policy"], "snippet": "45 synthetic credits"}
+{"id": "n-test-08", "category": "natural_answerable", "question": "Are train tickets covered?", "expect": "answer", "titles": ["Expense Reimbursement Policy"], "snippet": "train travel is reimbursed"}
+{"id": "n-test-09", "category": "natural_answerable", "question": "How long do I have to file expenses?", "expect": "answer", "titles": ["Expense Reimbursement Policy"], "snippet": "within 30 days"}
+{"id": "n-test-10", "category": "natural_answerable", "question": "Do I get a buddy?", "expect": "answer", "titles": ["Onboarding Guide"], "snippet": "assigns a buddy"}
+{"id": "n-test-11", "category": "natural_answerable", "question": "When is security training due?", "expect": "answer", "titles": ["Onboarding Guide"], "snippet": "within 7 days"}
+{"id": "n-test-12", "category": "natural_answerable", "question": "How many goals do I set?", "expect": "answer", "titles": ["Performance Review Policy"], "snippet": "three written goals"}
+{"id": "n-test-13", "category": "natural_answerable", "question": "How do I resign?", "expect": "answer", "titles": ["Notice Periods Orientation Briefing"], "snippet": "20 days of written notice"}
+{"id": "n-test-14", "category": "natural_answerable", "question": "Do field engineers need to come in?", "expect": "answer", "titles": ["Field Role Remote Exception"], "snippet": "0 in-office days"}
+{"id": "n-test-15", "category": "natural_unanswerable", "question": "Is there bereavement leave?", "expect": "abstain", "titles": []}
+{"id": "n-test-16", "category": "natural_unanswerable", "question": "Can I take unpaid leave?", "expect": "abstain", "titles": []}
+{"id": "n-test-17", "category": "natural_unanswerable", "question": "Do interns get annual leave?", "expect": "abstain", "titles": []}
+{"id": "n-test-18", "category": "natural_unanswerable", "question": "Who pays for my home internet?", "expect": "abstain", "titles": []}
+{"id": "n-test-19", "category": "natural_unanswerable", "question": "Can I expense a hotel?", "expect": "abstain", "titles": []}
+{"id": "n-test-20", "category": "natural_unanswerable", "question": "Is there a signing bonus?", "expect": "abstain", "titles": []}
+{"id": "n-test-21", "category": "natural_unanswerable", "question": "What is the probation period?", "expect": "abstain", "titles": []}
+{"id": "n-test-22", "category": "natural_unanswerable", "question": "Do we have dental insurance?", "expect": "abstain", "titles": []}
+{"id": "n-test-23", "category": "natural_unanswerable", "question": "Can I get a promotion after a review?", "expect": "abstain", "titles": []}
+{"id": "n-test-24", "category": "natural_unanswerable", "question": "Is overtime paid?", "expect": "abstain", "titles": []}

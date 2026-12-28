@@ -64,6 +64,41 @@ STOPWORDS = frozenset(
 )
 
 
+# Words that carry the question's phrasing rather than its topic. They stay in the
+# index; only the full-coverage check ignores them.
+QUESTION_FILLER = frozenset(
+    {
+        "am",
+        "could",
+        "gets",
+        "get",
+        "give",
+        "given",
+        "got",
+        "had",
+        "happen",
+        "happens",
+        "has",
+        "have",
+        "im",
+        "long",
+        "me",
+        "my",
+        "need",
+        "often",
+        "should",
+        "soon",
+        "take",
+        "there",
+        "us",
+        "used",
+        "want",
+        "will",
+        "would",
+    }
+)
+
+
 def tokenize(text: str) -> list[str]:
     tokens: list[str] = []
     for raw in _TOKEN.findall(text.lower()):
@@ -84,3 +119,17 @@ def unique_tokens(text: str) -> list[str]:
         seen.add(token)
         ordered.append(token)
     return ordered
+
+
+def _singular(token: str) -> str:
+    if len(token) > 4 and token.endswith("ies"):
+        return token[:-3] + "y"
+    if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
+        return token[:-1]
+    return token
+
+
+def covers_question(question: str, text: str) -> bool:
+    """True when every topic word of the question occurs in the text."""
+    topic = {_singular(token) for token in tokenize(question) if token not in QUESTION_FILLER}
+    return bool(topic) and topic <= {_singular(token) for token in tokenize(text)}

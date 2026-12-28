@@ -9,7 +9,7 @@ from app.domain.contradictions import conflicting_office_days, office_day_claims
 class Thresholds:
     min_overlap: int = 3
     min_bm25: float = 1.0
-    min_cosine: float = 0.55
+    min_cosine: float = 0.45
     max_passages: int = 4
 
 
@@ -22,15 +22,19 @@ class ScoredChunk:
     dense: float | None
     rrf: float
     instruction_override: bool
+    covers_question: bool = False
 
 
 def passes_threshold(chunk: ScoredChunk, thresholds: Thresholds) -> bool:
     if chunk.instruction_override:
         return False
-    if chunk.overlap < thresholds.min_overlap:
-        return False
-    cosine = chunk.dense or 0.0
-    return chunk.bm25 >= thresholds.min_bm25 or cosine >= thresholds.min_cosine
+    # A paraphrase may share no words with the policy, so word overlap must not veto
+    # a strong semantic match.
+    if (chunk.dense or 0.0) >= thresholds.min_cosine:
+        return True
+    # Short questions cannot reach min_overlap; containing every topic word also counts.
+    enough_words = chunk.overlap >= thresholds.min_overlap or chunk.covers_question
+    return enough_words and chunk.bm25 >= thresholds.min_bm25
 
 
 def rejection_reason(chunk: ScoredChunk, thresholds: Thresholds) -> str | None:
