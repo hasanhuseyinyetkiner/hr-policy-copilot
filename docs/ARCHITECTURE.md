@@ -65,14 +65,14 @@ flowchart TD
   S --> PF[Post-filter: is_current chunk + version + audience]
   D --> PF
   PF --> RRF[Reciprocal Rank Fusion k=60]
-  RRF --> EG{Evidence gate<br/>overlap + BM25 or cosine}
+  RRF --> EG{Evidence gate<br/>cosine, or BM25 + word match}
   EG -->|pass| EX[Extractive quotes + Citation snapshots]
   EG -->|fail| AB[Abstain]
   EG -->|conflicting office-day claims| CF[Quote both + Sources disagree]
   D -.->|model or Qdrant down| SP[Sparse-only mode + UI notice]
 ```
 
-Defaults (see `app/config.py`): `bm25_k1=1.5`, `bm25_b=0.75`, `rrf_k=60`, `evidence_min_overlap=3`, `evidence_min_bm25=1.0`, `evidence_min_cosine=0.55`, `max_passages=4`, `retrieval_candidate_limit=30`.
+Defaults (see `app/config.py`): `bm25_k1=1.5`, `bm25_b=0.75`, `rrf_k=60`, `evidence_min_overlap=3`, `evidence_min_bm25=1.0`, `evidence_min_cosine=0.45`, `max_passages=4`, `retrieval_candidate_limit=30`.
 
 ## Source of truth and versioning
 

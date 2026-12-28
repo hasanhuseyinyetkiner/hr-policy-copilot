@@ -9,13 +9,24 @@ A local hybrid retrieval and extractive question-answering demo for a synthetic 
 
 ## What the measurements show
 
+The first evidence gate required three shared words, so everyday questions such as "How much PTO do I get?" were refused even when the right passage ranked first. The gate now also accepts a strong embedding match, or a passage containing every topic word of a short question. Measured on 40 new synthetic questions with MiniLM, hybrid mode:
+
+| | Old gate | New gate |
+| --- | --- | --- |
+| Answerable questions where the expected passage was quoted | 13/24 | **21/24** |
+| Unanswerable questions correctly refused | **15/16** | 10/16 |
+
+The gain has a real cost: on six of 16 unanswerable questions the demo now quotes a related passage that does not answer them. "How much parental leave do we get?" returns the annual leave paragraph. Similarity shows that a passage is on topic, not that it contains the answer. [Details and failures](docs/EVALUATION.md#natural-questions-evidence-gate-before-and-after)
+
+### Revision guard
+
 On 12 synthetic questions using the deterministic hash embedder, a revision-scope guard changed correct abstentions from **3/5 to 4/5**; the two revision-related questions changed from **0/2 to 1/2**. Recall@4 stayed **6/7**. The remaining revision-related false answer asks whether a claim is present in a current policy. A paraphrase also remains missed. Results were the same for hybrid, dense, and sparse in this small run; they do not establish a hybrid advantage. [Before](docs/EVAL_RESULTS_REVISION_BEFORE.json) · [After](docs/EVAL_RESULTS_REVISION_AFTER.json) · [Methods and limitations](docs/EVALUATION.md)
 
 The question set was originally held out, but its known failures informed the fix and it is now development regression data. No evidence or retrieval thresholds were tuned using it. The earlier 11-question seed scores are wiring checks, not evidence of production accuracy. Citation hash checks verify snapshot integrity, not semantic correctness. No external-corpus quality evaluation has been completed; the [GitLab handbook feasibility notes](docs/EVALUATION.md#external-corpus-feasibility) explain the provenance and licensing work still needed.
 
 ## How it works
 
-Uploads are parsed into versioned chunks. BM25 and Qdrant dense candidates are filtered against authoritative database rows and fused with reciprocal rank fusion. An overlap and score gate selects passages; citations preserve the exact chunk, version ID and hash. The interface exposes retrieval telemetry and source views. If dense retrieval is unavailable, search falls back to sparse retrieval. See [architecture](docs/ARCHITECTURE.md) and [engineering decisions](docs/ENGINEERING_DECISIONS.md).
+Uploads are parsed into versioned chunks. BM25 and Qdrant dense candidates are filtered against authoritative database rows and fused with reciprocal rank fusion. An evidence gate on embedding similarity, BM25 score and word overlap selects passages; citations preserve the exact chunk, version ID and hash. The interface exposes retrieval telemetry and source views. If dense retrieval is unavailable, search falls back to sparse retrieval. See [architecture](docs/ARCHITECTURE.md) and [engineering decisions](docs/ENGINEERING_DECISIONS.md).
 
 Only current versions are searched for answers. Explicit numbered or historical version requests abstain and direct the user to version history, including when the requested number happens to be current. The detector is a limited pattern match and can miss other historical phrasings. Contradiction detection handles the demo's office-day claims only. A retrieved quotation can still be irrelevant or fail to answer the question.
 

@@ -64,7 +64,7 @@ class Settings(BaseSettings):
     rrf_k: int = 60
     evidence_min_overlap: int = 3
     evidence_min_bm25: float = 1.0
-    evidence_min_cosine: float = 0.55
+    evidence_min_cosine: float = 0.45
     retrieval_candidate_limit: int = 30
     max_passages: int = 4
 

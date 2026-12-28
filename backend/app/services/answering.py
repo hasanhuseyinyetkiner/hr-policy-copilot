@@ -367,6 +367,7 @@ def _evidence_rows(
                 clears_overlap=clears_overlap,
                 clears_bm25=clears_bm25,
                 clears_dense=clears_dense,
+                covers_question=hit.scored.covers_question,
                 clears_abstention_gate=passes_threshold(hit.scored, thresholds),
             )
         )

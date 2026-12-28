@@ -2,8 +2,13 @@
   "k": 4,
   "n_questions": 11,
   "embedding_backend": "local",
-  "measured_at": "2026-10-20T15:33:03Z",
-  "method": "Recall@K / MRR / citation precision on seeded synthetic policies; faithfulness = sha256(snippet) match; abstention accuracy on unanswerable/ambiguous items; modes via retrieval_preference (hybrid|dense|sparse). This run used the local MiniLM embedder (`sentence-transformers/all-MiniLM-L6-v2`) via embedding_backend=local (see scripts/run_eval.py --backend local).",
+  "measured_at": "2026-12-25T15:09:09Z",
+  "corpus": "seeded synthetic Northwind People policies (data/demo)",
+  "dataset_id": "seed",
+  "question_set": "data/eval/questions.jsonl",
+  "held_out": false,
+  "leak_policy": "Seed fixture may be used for wiring checks; not a production leaderboard.",
+  "method": "Recall@K / MRR / citation precision on seeded synthetic policies; faithfulness = sha256(snippet) match; abstention accuracy on unanswerable/ambiguous/superseded-heldout items; modes via retrieval_preference (hybrid|dense|sparse). This run used the local MiniLM embedder (`sentence-transformers/all-MiniLM-L6-v2`) via embedding_backend=local (see scripts/run_eval.py --backend local).",
   "modes": {
     "hybrid": {
       "mode": "hybrid",
@@ -11,7 +16,7 @@
       "n_answerable": 7,
       "recall_at_k": 1.0,
       "mrr": 1.0,
-      "citation_precision": 1.0,
+      "citation_precision": 0.8823529411764706,
       "citation_faithfulness": 1.0,
       "abstention_accuracy": 1.0,
       "answer_hits": 7,
@@ -24,7 +29,7 @@
       "n_answerable": 7,
       "recall_at_k": 1.0,
       "mrr": 1.0,
-      "citation_precision": 1.0,
+      "citation_precision": 0.8823529411764706,
       "citation_faithfulness": 1.0,
       "abstention_accuracy": 1.0,
       "answer_hits": 7,
@@ -44,5 +49,11 @@
       "abstain_correct": 4,
       "abstain_total": 4
     }
+  },
+  "breakdown": {
+    "answer_hits": 7,
+    "n_answerable": 7,
+    "abstain_correct": 4,
+    "abstain_total": 4
   }
 }

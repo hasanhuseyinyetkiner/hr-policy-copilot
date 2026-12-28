@@ -1,0 +1,40 @@
+{"id":"n2-01","category":"natural_answerable","question":"How much annual leave do full-time employees get?","expect":"answer","titles":["Leave and Holidays Policy"],"snippet":"A full-time employee receives 25 days of annual leave each calendar year."}
+{"id":"n2-02","category":"natural_answerable","question":"Do part-timers get annual leave?","expect":"answer","titles":["Leave and Holidays Policy"],"snippet":"Part-time employees receive a pro-rata amount of annual leave."}
+{"id":"n2-03","category":"natural_answerable","question":"Are public holidays included in my annual leave allowance?","expect":"answer","titles":["Leave and Holidays Policy"],"snippet":"Annual leave does not include public holidays."}
+{"id":"n2-04","category":"natural_answerable","question":"How many paid sick days can I take in a year?","expect":"answer","titles":["Leave and Holidays Policy"],"snippet":"An employee may take up to 10 days of paid sick leave each calendar year."}
+{"id":"n2-05","category":"natural_answerable","question":"When do I need a medical note for sick leave?","expect":"answer","titles":["Leave and Holidays Policy"],"snippet":"A medical note is requested only after three consecutive sick days."}
+{"id":"n2-06","category":"natural_answerable","question":"When do carried-over vacation days expire?","expect":"answer","titles":["Leave and Holidays Policy"],"snippet":"Carried days expire on 31 March."}
+{"id":"n2-07","category":"natural_answerable","question":"What are the core collaboration hours?","expect":"answer","titles":["Remote Work Policy"],"snippet":"Core collaboration hours are 10:00 to 15:00 in the Europe/Berlin timezone."}
+{"id":"n2-08","category":"natural_answerable","question":"Where are role-specific remote work exceptions published?","expect":"answer","titles":["Remote Work Policy"],"snippet":"Role-specific exceptions are published in a separate current document and are not decided by this policy alone."}
+{"id":"n2-09","category":"natural_answerable","question":"Which role does the field remote exception apply to?","expect":"answer","titles":["Field Role Remote Exception"],"snippet":"This current exception applies only to the Field Engineer role at the fictional company Northwind People Ops."}
+{"id":"n2-10","category":"natural_answerable","question":"Where do field engineers record customer site visits?","expect":"answer","titles":["Field Role Remote Exception"],"snippet":"A field engineer records customer site visits in the synthetic time tool."}
+{"id":"n2-11","category":"natural_answerable","question":"What's the daily meal reimbursement cap?","expect":"answer","titles":["Expense Reimbursement Policy"],"snippet":"The meal reimbursement limit is 45 synthetic credits per day."}
+{"id":"n2-12","category":"natural_answerable","question":"Can I expense alcohol?","expect":"answer","titles":["Expense Reimbursement Policy"],"snippet":"Alcohol is not reimbursed."}
+{"id":"n2-13","category":"natural_answerable","question":"What's the mileage rate for using my own car?","expect":"answer","titles":["Expense Reimbursement Policy"],"snippet":"Personal car travel is reimbursed at 0.30 synthetic credits per kilometer."}
+{"id":"n2-14","category":"natural_answerable","question":"How long do I have to submit an expense claim?","expect":"answer","titles":["Expense Reimbursement Policy"],"snippet":"Employees must submit an expense claim within 30 days of the spend."}
+{"id":"n2-15","category":"natural_answerable","question":"When do new hires need to finish security awareness training?","expect":"answer","titles":["Onboarding Guide"],"snippet":"A new hire completes security awareness training within 7 days of the start date."}
+{"id":"n2-16","category":"natural_answerable","question":"When will I get my work laptop?","expect":"answer","titles":["Onboarding Guide"],"snippet":"A laptop is issued on the start date."}
+{"id":"n2-17","category":"natural_answerable","question":"Who assigns my onboarding buddy?","expect":"answer","titles":["Onboarding Guide"],"snippet":"The manager assigns a buddy for the first 30 days."}
+{"id":"n2-18","category":"natural_answerable","question":"When are payroll and identity accounts requested?","expect":"answer","titles":["Onboarding Guide"],"snippet":"Payroll and identity accounts are requested by People Ops at least 5 days before the start date."}
+{"id":"n2-19","category":"natural_answerable","question":"When are performance reviews held?","expect":"answer","titles":["Performance Review Policy"],"snippet":"Formal performance reviews happen twice each year, in May and November."}
+{"id":"n2-20","category":"natural_answerable","question":"What are the performance rating options?","expect":"answer","titles":["Performance Review Policy"],"snippet":"The rating scale is Exceeds, Meets, and Developing."}
+{"id":"n2-21","category":"natural_answerable","question":"How many goals do I set with my manager each cycle?","expect":"answer","titles":["Performance Review Policy"],"snippet":"Each employee agrees three written goals with their manager at the start of the cycle."}
+{"id":"n2-22","category":"natural_answerable","question":"In the fictional notice example, how much written notice does an employee give?","expect":"answer","titles":["Notice Periods Orientation Briefing"],"snippet":"In this demo, a fictional handbook says an employee gives 20 days of written notice before resigning."}
+{"id":"n2-23","category":"natural_answerable","question":"Who should I ask about the law on notice periods?","expect":"answer","titles":["Notice Periods Orientation Briefing"],"snippet":"Questions about the law should be sent to qualified counsel."}
+{"id":"n2-24","category":"natural_answerable","question":"Who wrote the notice periods briefing?","expect":"answer","titles":["Notice Periods Orientation Briefing"],"snippet":"People Ops wrote this fictional briefing so staff can practice telling an internal note apart from law."}
+{"id":"n2-25","category":"natural_unanswerable","question":"How far in advance do I need to request annual leave?","expect":"abstain","titles":[]}
+{"id":"n2-26","category":"natural_unanswerable","question":"What date is Founders Day?","expect":"abstain","titles":[]}
+{"id":"n2-27","category":"natural_unanswerable","question":"How long does it take to receive an expense reimbursement?","expect":"abstain","titles":[]}
+{"id":"n2-28","category":"natural_unanswerable","question":"What model of laptop will I get?","expect":"abstain","titles":[]}
+{"id":"n2-29","category":"natural_unanswerable","question":"How do I appeal my performance rating?","expect":"abstain","titles":[]}
+{"id":"n2-30","category":"natural_unanswerable","question":"Can I work remotely from another country?","expect":"abstain","titles":[]}
+{"id":"n2-31","category":"natural_unanswerable","question":"How soon after a customer visit must a field engineer record it?","expect":"abstain","titles":[]}
+{"id":"n2-32","category":"natural_unanswerable","question":"Can the fictional resignation notice period be waived?","expect":"abstain","titles":[]}
+{"id":"n2-33","category":"natural_unanswerable","question":"Does the company offer dental insurance?","expect":"abstain","titles":[]}
+{"id":"n2-34","category":"natural_unanswerable","question":"How much parental leave do we get?","expect":"abstain","titles":[]}
+{"id":"n2-35","category":"natural_unanswerable","question":"Does the company contribute to a pension plan?","expect":"abstain","titles":[]}
+{"id":"n2-36","category":"natural_unanswerable","question":"When are annual bonuses paid?","expect":"abstain","titles":[]}
+{"id":"n2-37","category":"natural_unanswerable","question":"How do I apply for a promotion?","expect":"abstain","titles":[]}
+{"id":"n2-38","category":"natural_unanswerable","question":"Is employee parking free?","expect":"abstain","titles":[]}
+{"id":"n2-39","category":"natural_unanswerable","question":"Does the company pay for university tuition?","expect":"abstain","titles":[]}
+{"id":"n2-40","category":"natural_unanswerable","question":"Is there a dress code at work?","expect":"abstain","titles":[]}

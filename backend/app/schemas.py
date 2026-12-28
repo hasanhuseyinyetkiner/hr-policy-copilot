@@ -179,6 +179,7 @@ class EvidenceOut(BaseModel):
     clears_overlap: bool = False
     clears_bm25: bool = False
     clears_dense: bool = False
+    covers_question: bool = False
     clears_abstention_gate: bool = False
 
 

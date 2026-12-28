@@ -6,10 +6,12 @@ Usage (from repo root, with backend deps):
   cd backend && uv run python ../scripts/run_eval.py --backend local
   cd backend && uv run python ../scripts/run_eval.py --backend hash --modes hybrid,dense,sparse
   cd backend && uv run python ../scripts/run_eval.py --dataset heldout/v1
+  cd backend && uv run python ../scripts/run_eval.py --dataset natural/test --backend local
 
 Defaults write fixture (hash) results to docs/EVAL_RESULTS.json.
 MiniLM runs write docs/EVAL_RESULTS_MINILM.json — they never overwrite the hash fixture.
 The former held-out v1 writes docs/EVAL_RESULTS_DEVELOPMENT_V1.json (with a _MINILM suffix when local).
+natural/dev and natural/test write docs/EVAL_RESULTS_NATURAL_{DEV,TEST}.json the same way.
 Narrative tables live in docs/EVALUATION.md.
 
 The formerly held-out v1 set is now development regression data. Do not tune thresholds or fusion parameters on it.
@@ -54,22 +56,23 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--dataset",
         default="seed",
-        help="seed (data/eval/questions.jsonl) or heldout/v1 (formerly held out; now development regression data).",
+        help="seed, heldout/v1 (now development regression data), natural/dev or natural/test.",
     )
     return parser.parse_args()
 
 
+def _dataset_id(eval_path: Path) -> str:
+    parent = eval_path.parent.relative_to(REPO / "data" / "eval").as_posix()
+    return "seed" if parent == "." else parent.replace("/", "-")
+
+
 def _artifact_path(dataset_id: str, backend: str) -> Path:
-    out_dir = REPO / "docs"
-    if dataset_id.startswith("heldout"):
-        base = "EVAL_RESULTS_DEVELOPMENT_V1"
-    else:
-        base = "EVAL_RESULTS"
+    names = {"seed": "EVAL_RESULTS", "heldout-v1": "EVAL_RESULTS_DEVELOPMENT_V1"}
+    default = "EVAL_RESULTS_" + dataset_id.upper().replace("-", "_")
+    name = names.get(dataset_id, default)
     if backend == "local":
-        if dataset_id.startswith("heldout"):
-            return out_dir / f"{base}_MINILM.json"
-        return out_dir / "EVAL_RESULTS_MINILM.json"
-    return out_dir / f"{base}.json"
+        name += "_MINILM"
+    return REPO / "docs" / f"{name}.json"
 
 
 def main() -> int:
@@ -89,7 +92,7 @@ def main() -> int:
         print(str(exc), file=sys.stderr)
         return 2
 
-    dataset_id = "heldout-v1" if "heldout" in str(eval_path).replace("\\", "/") else "seed"
+    dataset_id = _dataset_id(eval_path)
     question_set = str(eval_path.relative_to(REPO)).replace("\\", "/")
     rows = load_eval_rows(eval_path)
 
@@ -133,7 +136,7 @@ def main() -> int:
                 embedding_backend=args.backend,
                 question_set=question_set,
                 dataset_id=dataset_id,
-                include_category_breakdown=dataset_id.startswith("heldout"),
+                include_category_breakdown=dataset_id != "seed",
             )
 
     json_path = _artifact_path(dataset_id, args.backend)

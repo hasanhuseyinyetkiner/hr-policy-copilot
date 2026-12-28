@@ -4,7 +4,7 @@ Method (documented for README / docs/EVALUATION.md):
 - Gold labels live in ``data/eval/questions.jsonl``.
 - Recall@K: share of non-abstain questions where any gold title appears
   among the top-K citations (K = max_passages, default 4).
-- MRR: mean reciprocal rank of the first citation whose title is gold.
+- MRR: mean reciprocal rank of the first gold title, over questions that cited one.
 - Citation precision: among citations returned for non-abstain questions,
   share whose ``document_title`` is in the gold title set.
 - Citation faithfulness: share of citations whose sha256 matches the snippet
@@ -69,6 +69,16 @@ def load_eval_rows(path: Path | None = None) -> list[dict[str, Any]]:
     ]
 
 
+def _quotes(expected: str, gold: set[str], citations: list[dict[str, Any]]) -> bool:
+    """True when a gold document's citation has the expected text, ignoring line wraps."""
+    wanted = " ".join(expected.split())
+    return any(
+        item.get("document_title") in gold
+        and wanted in " ".join(item.get("snippet", "").split())
+        for item in citations
+    )
+
+
 def _query(client: TestClient, question: str, preference: str) -> dict[str, Any]:
     response = client.post(
         "/api/query",
@@ -124,7 +134,7 @@ def evaluate_mode(
         if expect == "conflict":
             hit = hit and gold <= set(titles) and body.get("contradictory") is True
         snippet = row.get("snippet") or ""
-        if snippet and not any(snippet in item.get("snippet", "") for item in citations):
+        if snippet and not _quotes(snippet, gold, citations):
             hit = False
         if hit:
             answer_hits += 1
@@ -172,7 +182,7 @@ def category_breakdown(
             titles = {item["document_title"] for item in citations}
             ok = bool(gold & titles)
             snippet = row.get("snippet") or ""
-            if snippet and not any(snippet in item.get("snippet", "") for item in citations):
+            if snippet and not _quotes(snippet, gold, citations):
                 ok = False
         if ok:
             bucket["correct"] += 1
@@ -220,12 +230,16 @@ def evaluate_all(
         "corpus": "seeded synthetic Northwind People policies (data/demo)",
         "dataset_id": dataset_id,
         "question_set": question_set,
-        "held_out": heldout and not development,
+        "held_out": (heldout and not development) or dataset_id == "natural-test",
         "leak_policy": (
             "Previously held out; revision failures informed a code change. Development regression set."
             if development
             else "Held-out labels must not be used to tune evidence thresholds or retrieval params."
             if heldout
+            else "Used to choose the evidence-gate rule and cosine threshold; not an independent assessment."
+            if dataset_id == "natural-dev"
+            else "Not used to choose the evidence-gate rule or thresholds. Do not tune on it."
+            if dataset_id == "natural-test"
             else "Seed fixture may be used for wiring checks; not a production leaderboard."
         ),
         "method": (
@@ -258,7 +272,7 @@ def format_markdown(report: dict[str, Any]) -> str:
     question_set = report.get("question_set", "data/eval/questions.jsonl")
     dataset_id = report.get("dataset_id", "seed")
     heldout = str(report.get("dataset_id", "")).startswith("heldout")
-    dataset_flag = " --dataset heldout/v1" if dataset_id == "heldout-v1" else ""
+    dataset_flag = "" if dataset_id == "seed" else f" --dataset {dataset_id.replace('-', '/', 1)}"
     is_hash = backend == "hash"
     if heldout:
         title = (
@@ -278,6 +292,11 @@ def format_markdown(report: dict[str, Any]) -> str:
             else "# Evaluation results (local MiniLM)"
         )
         raw_name = "EVAL_RESULTS.json" if is_hash else "EVAL_RESULTS_MINILM.json"
+        if dataset_id != "seed":
+            title = f"# Evaluation results: {dataset_id} ({backend})"
+            raw_name = raw_name.replace(
+                "EVAL_RESULTS", f"EVAL_RESULTS_{dataset_id.upper().replace('-', '_')}"
+            )
     other = (
         "Update [`EVALUATION.md`](EVALUATION.md) if these scores change."
     )
@@ -324,7 +343,7 @@ def format_markdown(report: dict[str, Any]) -> str:
             "| Metric | Definition |",
             "| --- | --- |",
             "| Recall@4 | Gold title in top-4 citations (answerable/conflict) |",
-            "| MRR | Reciprocal rank of first gold title |",
+            "| MRR | Reciprocal rank of first gold title, over questions that cited one |",
             "| Citation precision | Cited titles ⊆ gold titles (answerable) |",
             "| Faithfulness | `sha256(citation.snippet)` matches stored hash |",
             "| Abstention accuracy | Correct abstain on abstain/ambiguous/superseded questions |",

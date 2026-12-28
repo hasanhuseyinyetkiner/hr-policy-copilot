@@ -152,6 +152,7 @@ export type Evidence = {
   clears_overlap: boolean;
   clears_bm25: boolean;
   clears_dense: boolean;
+  covers_question: boolean;
   clears_abstention_gate: boolean;
 };
 

@@ -101,7 +101,7 @@ Unconstrained LLM “policy answers” are easy to demo and dangerous for HR: fl
 
 1. Free-form generation with optional citations.
 2. Retrieval-augmented generation with faithfulness checks later.
-3. **Quote stored passages only**; require token overlap and BM25-or-cosine thresholds; abstain otherwise; surface contradictions instead of picking a winner.
+3. **Quote stored passages only**; require a cosine threshold, or a BM25 threshold plus word overlap; abstain otherwise; surface contradictions instead of picking a winner.
 
 ### Decision
 
@@ -175,4 +175,4 @@ Option 3. Local Qdrant path mode for single-process native dev; Compose uses the
 
 - `test_sparse_fallback_when_qdrant_is_down`
 - `test_health_is_ok_and_ready_reports_hash_backend`
-- Eval runner forces `embedding_backend="hash"` in `scripts/run_eval.py`
+- Eval runner (`scripts/run_eval.py`) defaults to the hash embedder; `--backend local` runs MiniLM
