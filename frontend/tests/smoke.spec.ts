@@ -1,6 +1,3 @@
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
 import { expect, test } from "@playwright/test";
 
 function escapeRegExp(value: string): string {
@@ -39,15 +36,17 @@ test("critical ask / cite / abstain journey", async ({ page }) => {
 test("upload indexes then query opens a citation", async ({ page }) => {
   const runToken = `RUN${Date.now()}`;
   const title = `Shuttle Allowance Note ${runToken}`;
-  const uploadPath = path.join(os.tmpdir(), `hr-shuttle-policy-${runToken}.txt`);
   const body =
     "SYNTHETIC DOCUMENT — not a real policy and not legal advice.\n\n" +
     `1. Shuttle\nThe ORANGE-SHUTTLE-${runToken} allowance grants field staff 11 shuttle days each quarter.\n`;
-  fs.writeFileSync(uploadPath, body, "utf8");
 
   await page.goto("/library");
   await page.getByLabel("Title").fill(title);
-  await page.getByTestId("upload-file").setInputFiles(uploadPath);
+  await page.getByTestId("upload-file").setInputFiles({
+    name: `hr-shuttle-policy-${runToken}.txt`,
+    mimeType: "text/plain",
+    buffer: Buffer.from(body),
+  });
   await page.getByRole("button", { name: "Upload" }).click();
   // indexingLabel: "indexed" → "is indexed."; "indexed_sparse" → "is sparse only."
   await expect(

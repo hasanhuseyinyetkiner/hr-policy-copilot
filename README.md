@@ -75,6 +75,6 @@ $env:PYTHONIOENCODING = "utf-8"
 uv run python ../scripts/run_eval.py --dataset heldout/v1
 ```
 
-The evaluation command writes `docs/EVAL_RESULTS_DEVELOPMENT_V1.json`, preserving the historical pre-change result. For frontend checks, run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` from `frontend`. [CI](.github/workflows/ci.yml) includes additional PostgreSQL and browser checks.
+The evaluation command writes `docs/EVAL_RESULTS_DEVELOPMENT_V1.json`, preserving the historical pre-change result. For frontend checks, run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` from `frontend`. `pnpm test:e2e` starts its own API (from `backend/.venv`) and Vite server on free ports and keeps their data in a temporary directory; `pnpm test:isolation` checks that two overlapping runs do not affect each other. [CI](.github/workflows/ci.yml) includes additional PostgreSQL and browser checks.
 
 This is a local MVP, not legal advice or a multi-user service. There is no authentication; audience is a retrieval filter, not access control. Do not upload real employee data or expose the demo beyond loopback. Parsing safeguards do not constitute a complete security boundary. See [security](SECURITY.md), [evaluation](docs/EVALUATION.md), [changelog](CHANGELOG.md), and [license](LICENSE).
