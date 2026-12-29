@@ -150,4 +150,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Redirected output on Windows uses the legacy code page, which cannot encode the report.
+    sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())
