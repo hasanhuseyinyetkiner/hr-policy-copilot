@@ -19,6 +19,15 @@ Measured 2026-12-25. The original gate required at least three shared words betw
 
 "Answered" means a citation from the right document contained the expected text. Other, less relevant passages may be quoted beside it. Artifacts: MiniLM [before](EVAL_RESULTS_NATURAL_TEST_MINILM_BEFORE.json) / [after](EVAL_RESULTS_NATURAL_TEST_MINILM.json), hash [before](EVAL_RESULTS_NATURAL_TEST_BEFORE.json) / [after](EVAL_RESULTS_NATURAL_TEST.json).
 
+**Overlap with the development set.** The wording is new, but 22 of the 40 test questions ask about a fact or topic that `natural/dev` also covers. This was found in a later manual comparison, so the full result is not a fully independent test. Results after the change, MiniLM hybrid:
+
+| Test questions | Answered | Refused |
+| --- | --- | --- |
+| Topic also in the development set (22) | 15/17 | 4/5 |
+| Topic not in the development set (18) | 6/7 | 6/11 |
+
+The refusal rate is lower on the new topics. The 18 are n2-03, 08, 09, 10, 18, 23 and 24 (answerable) and n2-25 to 29, 31, 32, 35, 36, 38 and 39 (unanswerable). The split is a judgement about topics, was made after the results were known, and leaves very small groups.
+
 **What still fails** (MiniLM, hybrid):
 
 - Quoted although the policies do not answer: parental leave amount, the date of Founders Day, how far ahead to request leave, reimbursement time, the deadline for recording a site visit, and waiving the notice period. Each returns a passage on a nearby topic.
@@ -31,7 +40,7 @@ Total correct decisions rose from 28/40 to 31/40, a small net gain that trades r
 1. A first version only added the "every topic word" condition. It raised answers on 14 development questions from 1 to 9, but on a separate set of 14 only from 2 to 3. It had been fitted to the development wording.
 2. That separate set was then no longer unseen, so it was merged into `natural/dev` (28 answerable, 20 unanswerable).
 3. The cosine threshold was lowered from 0.55 to 0.45, the value with the highest combined recall and refusal accuracy on the merged set. Development result with MiniLM: 21/28 answered and 16/20 refused, against 3/28 and 20/20 for the old gate ([before](EVAL_RESULTS_NATURAL_DEV_MINILM_BEFORE.json) / [after](EVAL_RESULTS_NATURAL_DEV_MINILM.json)).
-4. A new test set was written and its SHA-256 (`f963a5d3130e12e144ad34408d67d57ccb7c21a1b789af520fdf5e21742418a2`) recorded before it was measured. The rule was not changed afterwards.
+4. A test set with new wording was written and its SHA-256 (`f963a5d3130e12e144ad34408d67d57ccb7c21a1b789af520fdf5e21742418a2`) recorded before it was measured. The rule was not changed afterwards.
 
 **Scoring correction.** The first run on the test set reported 19/24 (11/24 before). Two correct quotations were counted as misses because the PDF text wraps mid-sentence and the label comparison was sensitive to line breaks. The comparison now ignores whitespace differences, and every set was scored again for the old and new gates. The correction added two answers to both sides of the MiniLM hybrid test comparison and changed no development, seed or v1 count.
 
@@ -55,7 +64,7 @@ Labeled retrieval checks on the **seeded synthetic** corpus. Four datasets:
 | Seed / fixture | `data/eval/questions.jsonl` (n=11) | Wiring + citation path; may appear in CI pytest |
 | Held-out v1 | `data/eval/heldout/v1/questions.jsonl` (n=12) | Separate labels (exact / paraphrase / negation / unanswerable / superseded). Formerly held out; now development regression data. Do not tune thresholds from this set. |
 | Natural dev | `data/eval/natural/dev/questions.jsonl` (n=48) | Everyday wording; used to choose the gate rule and cosine threshold |
-| Natural test | `data/eval/natural/test/questions.jsonl` (n=40) | Written after the rule was fixed; not used to choose it |
+| Natural test | `data/eval/natural/test/questions.jsonl` (n=40) | Written after the rule was fixed; not used to choose it. 22 questions share a topic with natural dev |
 
 None of them is a production leaderboard.
 

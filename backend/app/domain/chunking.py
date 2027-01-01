@@ -3,7 +3,9 @@
 import re
 from dataclasses import dataclass
 
-_HEADING = re.compile(r"^(?:#{1,3}\s+\S|\d+\.\s+\S)")
+_MARKDOWN_HEADING = re.compile(r"^#{1,3}\s+\S")
+_NUMBERED_LINE = re.compile(r"^\d+\.\s+\S")
+_MAX_NUMBERED_HEADING_WORDS = 10
 
 
 @dataclass(frozen=True)
@@ -12,6 +14,16 @@ class ChunkDraft:
     page_number: int | None
     section_title: str | None
     text: str
+
+
+def _is_numbered_heading(line: str) -> bool:
+    """Tell "2. Annual leave" from a numbered rule such as "2. Employees accrue 20 days."."""
+    if not _NUMBERED_LINE.match(line):
+        return False
+    title = line.split(maxsplit=1)[1]
+    return not title.endswith((".", ";", ",", "!")) and (
+        len(title.split()) <= _MAX_NUMBERED_HEADING_WORDS
+    )
 
 
 def split_text(text: str, max_chars: int = 900, overlap: int = 80) -> list[str]:
@@ -57,16 +69,25 @@ def chunk_pages(pages: list[tuple[int, str]], *, max_chars: int = 900) -> list[C
     for page_number, raw in pages:
         section: str | None = "Preamble"
         buffer: list[str] = []
+        # A numbered line with nothing under it is a list item, so its text must be kept.
+        unclaimed: str | None = None
         for line in raw.splitlines():
             stripped = line.strip()
             if not stripped:
                 continue
-            if _HEADING.match(stripped):
+            numbered = _is_numbered_heading(stripped)
+            if numbered or _MARKDOWN_HEADING.match(stripped):
+                if unclaimed:
+                    buffer = [unclaimed]
                 buffer = _take_buffer(buffer, page_number, section, blocks)
                 section = stripped.lstrip("#").strip()
+                unclaimed = stripped if numbered else None
                 continue
+            if unclaimed and _NUMBERED_LINE.match(stripped):
+                buffer.append(unclaimed)
             buffer.append(stripped)
-        _take_buffer(buffer, page_number, section, blocks)
+            unclaimed = None
+        _take_buffer([unclaimed] if unclaimed else buffer, page_number, section, blocks)
 
     drafts: list[ChunkDraft] = []
     for page_number, section, text in blocks:

@@ -74,7 +74,6 @@ def ingest_upload(app_state, filename: str, content: bytes, meta: UploadMeta) ->
             extension=extension,
             content=content,
             digest=digest,
-            is_current=True,
         )
         session.commit()
     except Exception:
@@ -139,7 +138,6 @@ def ingest_replacement(
             content=content,
             digest=digest,
             effective_date=effective_date,
-            is_current=False,
         )
         session.commit()
     except Exception:
@@ -163,6 +161,7 @@ def ingest_replacement(
         document_id=document_id,
         version_id=version_id,
         job_id=job_id,
+        stored=stored,
         pages=parsed.pages,
         warning=parsed.warning,
         old_chunk_ids=old_chunk_ids,
@@ -193,6 +192,7 @@ def _parse_and_index(
         document_id=document_id,
         version_id=version_id,
         job_id=job_id,
+        stored=stored,
         pages=parsed.pages,
         warning=parsed.warning,
         old_chunk_ids=old_chunk_ids,
@@ -205,6 +205,7 @@ def _index_parsed(
     document_id: str,
     version_id: str,
     job_id: str,
+    stored: Path,
     pages: list[tuple[int, str]],
     warning: str | None,
     old_chunk_ids: list[str],
@@ -218,14 +219,14 @@ def _index_parsed(
             "empty_document",
             "No indexable text was found.",
         )
+        stored.unlink(missing_ok=True)
         return
     chunk_ids = [str(uuid4()) for _ in drafts]
     texts = [draft.text for draft in drafts]
     session = app_state.session_factory()
     try:
         now = utcnow()
-        if old_chunk_ids:
-            _supersede_current(session, document_id, version_id, old_chunk_ids, now)
+        _supersede_current(session, document_id, version_id, old_chunk_ids, now)
         version = session.get(DocumentVersion, version_id)
         if version is None:
             raise AppError("not_found", "Document version not found.", 404)
@@ -354,7 +355,6 @@ def _insert_new_document(
     extension: str,
     content: bytes,
     digest: str,
-    is_current: bool,
 ) -> tuple[str, str, str]:
     now = utcnow()
     document = Document(
@@ -379,7 +379,6 @@ def _insert_new_document(
         content=content,
         digest=digest,
         effective_date=meta.effective_date,
-        is_current=is_current,
     )
     return document.id, version_id, job_id
 
@@ -394,7 +393,6 @@ def _insert_version(
     content: bytes,
     digest: str,
     effective_date: date,
-    is_current: bool,
 ) -> tuple[str, str]:
     now = utcnow()
     current_max = session.scalar(
@@ -406,7 +404,7 @@ def _insert_version(
         document_id=document.id,
         revision=revision,
         effective_date=effective_date,
-        is_current=is_current,
+        is_current=False,  # Set once the text is indexed; a failed file is never current.
         superseded_at=None,
         original_filename=filename,
         stored_path=str(stored),
@@ -440,6 +438,7 @@ def _reject_duplicate(session: Session, digest: str) -> None:
         select(DocumentVersion)
         .join(Document, Document.id == DocumentVersion.document_id)
         .where(DocumentVersion.sha256 == digest)
+        .where(DocumentVersion.indexing_state != "failed")
         .where(Document.deleted_at.is_(None))
     )
     if existing is None:

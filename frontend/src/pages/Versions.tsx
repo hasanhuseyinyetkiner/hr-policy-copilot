@@ -65,7 +65,7 @@ export function VersionsPage() {
               <strong>Revision {version.revision}</strong>
               <p className="m-0 text-sm text-[var(--muted)]">
                 Effective {formatDate(version.effective_date)} · {version.original_filename} ·{" "}
-                {version.is_current ? "Current" : "Superseded"} · {indexingLabel(version.indexing_state)}
+                {version.is_current ? "Current" : version.indexing_state === "failed" ? "Not used" : "Superseded"} · {indexingLabel(version.indexing_state)}
               </p>
               {version.extraction_error ? (
                 <p className="m-0 text-sm text-[var(--warn)]">{version.extraction_error}</p>
