@@ -451,6 +451,27 @@ def test_hostile_uploads_fail_quickly(client: TestClient) -> None:
     _assert_job_failed_quickly(client, docx.json()["version_id"], "docx_compression_ratio")
 
 
+def test_failed_upload_is_not_current_and_can_be_retried(client: TestClient) -> None:
+    content = b"<html><body><p># Title only</p></body></html>"
+    first = _upload(client, "empty.html", content, title="Empty")
+    assert first.status_code == 201, first.text
+    assert first.json()["indexing_state"] == "failed"
+    assert not list(Path(client.app.state.settings.upload_dir).glob("*.html"))
+    retry = _upload(client, "empty.html", content, title="Empty again")
+    assert retry.status_code == 201, retry.text
+
+    url = f"/api/documents/{first.json()['id']}/versions"
+    assert [item["is_current"] for item in client.get(url).json()] == [False]
+    replaced = client.post(
+        url,
+        files={"file": ("fixed.txt", b"1. Desk\nThe desk colour is teal.\n", "text/plain")},
+        data={"effective_date": "2026-02-01"},
+    )
+    assert replaced.status_code in {200, 201}, replaced.text
+    states = {item["revision"]: item["is_current"] for item in client.get(url).json()}
+    assert states == {1: False, 2: True}
+
+
 def test_duplicate_upload_and_delete(client: TestClient) -> None:
     content = b"SYNTHETIC\n\n1. Color\nThe banner color code is sea-glass.\n"
     first = _upload(client, "banner.txt", content, title="Banner Note")

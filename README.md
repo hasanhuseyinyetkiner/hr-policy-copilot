@@ -16,12 +16,14 @@ Other captured states: [abstention](docs/screenshots/abstain-light.png), [source
 
 ## What the measurements show
 
-The first evidence gate required three shared words, so everyday questions such as "How much PTO do I get?" were refused even when the right passage ranked first. The gate now also accepts a strong embedding match, or a passage containing every topic word of a short question. Measured on 40 new synthetic questions with MiniLM, hybrid mode:
+The first evidence gate required three shared words, so everyday questions such as "How much PTO do I get?" were refused even when the right passage ranked first. The gate now also accepts a strong embedding match, or a passage containing every topic word of a short question. Measured on 40 synthetic questions with MiniLM, hybrid mode. They were written after the rule was fixed, but 22 of them ask about a topic that the development questions also cover:
 
 | | Old gate | New gate |
 | --- | --- | --- |
 | Answerable questions where the expected passage was quoted | 13/24 | **21/24** |
 | Unanswerable questions correctly refused | **15/16** | 10/16 |
+
+On the 18 questions about topics the development set did not cover, the new gate quoted the expected passage for 6 of 7 answerable questions and refused only 6 of 11 unanswerable ones.
 
 The gain has a real cost: on six of 16 unanswerable questions the demo now quotes a related passage that does not answer them. "How much parental leave do we get?" returns the annual leave paragraph. Similarity shows that a passage is on topic, not that it contains the answer. [Details and failures](docs/EVALUATION.md#natural-questions-evidence-gate-before-and-after)
 

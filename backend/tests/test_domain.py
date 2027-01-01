@@ -90,6 +90,32 @@ def test_chunking_keeps_section_and_page() -> None:
     assert all(draft.page_number == 2 for draft in drafts)
 
 
+def test_numbered_rules_stay_in_the_text() -> None:
+    drafts = chunk_pages(
+        [
+            (
+                1,
+                "1. Purpose\nThis policy covers leave.\n"
+                "2. Employees accrue 20 days of paid leave each year.\n"
+                "3. Steps\n4. Tell your manager\n5. Submit the form\n"
+                "6. Employees who have worked here for two years may carry unused days into\n"
+                "the next year.",
+            )
+        ]
+    )
+    assert drafts[0].section_title == "1. Purpose"
+    text = "\n".join(draft.text for draft in drafts)
+    for expected in ("accrue 20 days", "Tell your manager", "Submit the form", "carry unused"):
+        assert text.count(expected) == 1
+
+
+def test_markdown_title_without_body_is_not_a_passage() -> None:
+    drafts = chunk_pages([(1, "# Leave policy\n## Carryover\nFive days carry over.")])
+    assert [(draft.section_title, draft.text) for draft in drafts] == [
+        ("Carryover", "Five days carry over.")
+    ]
+
+
 def test_long_section_splits_without_dropping_text() -> None:
     text = " ".join(f"word{index}" for index in range(300))
     drafts = chunk_pages([(1, f"1. Detail\n{text}")], max_chars=200)
